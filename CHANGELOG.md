@@ -1,3 +1,7 @@
+## Unreleased
+
+* Fix HarmonyOS `saveFile` failing when `fileName`/`filePath` contains multiple dots, e.g. `apple.P10729-155410.jpg` (#27).
+
 ## 5.1.0
 
 * **Breaking change**: Replace `androidRelativePath` with `albumPath`, enabling cross-platform album hierarchy support on Android and iOS (#23).
