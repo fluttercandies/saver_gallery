@@ -15,6 +15,7 @@
 
 import { MimeType } from './MimeType'
 import StringUtil from './StringUtil'
+import FileNameUtil from './FileNameUtil'
 
 /**
  * 文件媒体类型
@@ -348,22 +349,9 @@ export class FileMimeTypeUtil {
   }
 
   getFileMimeType(fileName: string): MimeType {
-    if (StringUtil.isEmpty(fileName)) {
+    const suffix = this.getFileSuffix(fileName)
+    if (StringUtil.isEmpty(suffix)) {
       return FileMimeTypeUtil.UNKNOW_MIMETYPE
-    }
-
-    const splitList = fileName.split('.')
-    if (splitList.length < 2) {
-      return FileMimeTypeUtil.UNKNOW_MIMETYPE
-    }
-
-    let suffix = splitList[splitList.length-1].toUpperCase()
-    // 判断DLP加密文件
-    if (suffix === FileMimeTypeUtil.SUFFIX_DLP) {
-      if (splitList.length === 2) {
-        return FileMimeTypeUtil.UNKNOW_MIMETYPE
-      }
-      suffix = splitList[splitList.length-2].toUpperCase()
     }
     const fileMiMeTypeMap = this.getFileMiMeTypeMap()
     const mimeType: MimeType | undefined = fileMiMeTypeMap.get(suffix)
@@ -374,39 +362,11 @@ export class FileMimeTypeUtil {
   }
 
   getFileSuffix(fileName: string): String {
-    const unKnown: string = '';
-    if (StringUtil.isEmpty(fileName)) {
-      return unKnown;
-    }
-
-    const splitList = fileName.split('.')
-    if (splitList.length < 2) {
-      return unKnown;
-    }
-
-    let suffix = splitList[splitList.length-1].toUpperCase()
-    // 判断DLP加密文件
-    if (suffix === FileMimeTypeUtil.SUFFIX_DLP) {
-      if (splitList.length === 2) {
-        return unKnown;
-      }
-      suffix = splitList[splitList.length-2].toUpperCase()
-    }
-    return suffix
+    return FileNameUtil.getFileSuffix(fileName)
   }
 
   getFileName(fileName: string): string {
-    const unKnown: string = '';
-    if (StringUtil.isEmpty(fileName)) {
-      return unKnown;
-    }
-
-    const splitList = fileName.split('.')
-    if (splitList.length < 2) {
-      return unKnown;
-    }
-
-    return splitList[splitList.length-2]
+    return FileNameUtil.getFileName(fileName)
   }
 
   getFileTypeOrder(fileName: string): number {

@@ -122,7 +122,8 @@ export default class SaverGalleryPlugin implements FlutterPlugin, MethodCallHand
       return SaveResultModel.toHashMap(false, `${path} does not exist`);
     }
 
-    let fileNameExtension = path.split('.')[1];
+    const lastDot = path.lastIndexOf('.');
+    let fileNameExtension = lastDot >= 0 ? path.substring(lastDot + 1) : '';
     let fileName = name ?? new Date().getTime().toString();
     let photoType: photoAccessHelper.PhotoType | null = this.getMIMEType(fileName + '.' + fileNameExtension);
 
